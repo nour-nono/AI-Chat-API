@@ -1,0 +1,21 @@
+# KNOW-8: local Postgres only. No Redis (unused in Project 1; returns in P6).
+services:
+  postgres:
+    image: postgres:16
+    container_name: ai-chat-api-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ai-chat-api}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ai-chat-api}
+      POSTGRES_DB: ${POSTGRES_DB:-ai-chat-api}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ai-chat-api} -d ${POSTGRES_DB:-ai-chat-api}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
